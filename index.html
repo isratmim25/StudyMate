@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyMate — Activity Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#dashboard"><span class="brand-mark">S</span><span>Study<span class="brand-accent">Mate</span></span></a>
+    <p class="nav-label">WORKSPACE</p>
+    <nav>
+      <a class="nav-link active" href="#dashboard"><span>▦</span> Dashboard</a>
+      <a class="nav-link" href="#activities"><span>✓</span> My Activities</a>
+      <a class="nav-link" href="#academic"><span>⌘</span> Academic</a>
+      <a class="nav-link" href="#personal"><span>♡</span> Personal Habits</a>
+      <a class="nav-link" href="#analytics"><span>▥</span> Analytics</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="quote-mark">“</div>
+      <p class="quote">Small steps every day lead to big changes.</p>
+      <span class="quote-caption">YOUR PERSONAL SPACE</span>
+    </div>
+  </aside>
+
+  <main class="main" id="dashboard">
+    <header class="topbar">
+      <div class="mobile-brand">Life<span>Track</span></div>
+      <div class="welcome">
+        <p class="eyebrow" id="todayLabel">YOUR PERSONAL SPACE</p>
+        <h1>Good to see you <span class="wave">✦</span></h1>
+        <p class="muted">Organize your day. Track your growth.</p>
+      </div>
+      <div class="top-actions">
+        <div class="date-pill"><span>▦</span><span id="todayDate"></span></div>
+        <button class="primary-btn top-add" id="jumpToForm">＋ Add activity</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="hero-tag">YOUR DAILY JOURNEY</span>
+        <h2>Make today<br>count<span>.</span></h2>
+        <p>Every small action is progress. Keep showing up for the goals that matter to you.</p>
+        <a href="#activities" class="hero-link">View today's plan <span>↗</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="sun"></div><div class="orb orb-one"></div><div class="orb orb-two"></div>
+        <div class="hill hill-back"></div><div class="hill hill-front"></div>
+        <div class="art-card"><span class="art-check">✓</span><div><b>One step at a time</b><small>You're building momentum</small></div></div>
+      </div>
+    </section>
+
+    <section class="stats-grid">
+      <article class="stat-card">
+        <div class="stat-top"><span class="stat-icon purple">▦</span><span class="stat-caption">TODAY</span></div>
+        <p class="stat-label">Total activities</p><div class="stat-number" id="totalCount">0</div>
+        <p class="stat-foot">Planned for today</p>
+      </article>
+      <article class="stat-card">
+        <div class="stat-top"><span class="stat-icon green">✓</span><span class="stat-caption">DONE</span></div>
+        <p class="stat-label">Completed</p><div class="stat-number" id="completedCount">0</div>
+        <p class="stat-foot">Small wins add up</p>
+      </article>
+      <article class="stat-card">
+        <div class="stat-top"><span class="stat-icon orange">⌘</span><span class="stat-caption">LEARNING</span></div>
+        <p class="stat-label">Academic tasks</p><div class="stat-number" id="academicCount">0</div>
+        <p class="stat-foot">For your future</p>
+      </article>
+      <article class="stat-card progress-card">
+        <div class="stat-top"><span class="stat-icon pink">↗</span><span class="stat-caption">YOUR MOMENTUM</span></div>
+        <p class="stat-label">Daily progress</p><div class="stat-number" id="progressCount">0<span>%</span></div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <p class="stat-foot">Keep moving forward</p>
+      </article>
+    </section>
+
+    <section class="main-grid">
+      <article class="panel add-panel" id="addActivity">
+        <div class="panel-heading"><div><p class="eyebrow">PLAN WITH PURPOSE</p><h2>Add an activity</h2></div><span class="heading-icon">＋</span></div>
+        <p class="panel-description">What would you like to accomplish?</p>
+        <form id="activityForm">
+          <label for="activityName">Activity name</label>
+          <input id="activityName" type="text" maxlength="120" placeholder="e.g. Study Java for 1 hour" required>
+          <div class="form-row">
+            <div><label for="activityCategory">Category</label><select id="activityCategory"><option value="Academic">📚 Academic</option><option value="Personal">🌱 Personal</option></select></div>
+            <div><label for="activityDate">Date</label><input id="activityDate" type="date" required></div>
+          </div>
+          <label for="activityNotes">Notes <span class="optional">(optional)</span></label>
+          <textarea id="activityNotes" rows="2" maxlength="240" placeholder="Any small details to remember?"></textarea>
+          <button type="submit" class="primary-btn full-btn">＋ Add to my plan</button>
+          <p class="form-hint">Your activities are saved in this browser on this device.</p>
+        </form>
+      </article>
+
+      <article class="panel activities-panel" id="activities">
+        <div class="panel-heading"><div><p class="eyebrow">ONE THING AT A TIME</p><h2>Activity list</h2></div><span class="count-pill" id="listCount">0 items</span></div>
+        <div class="filters" role="group" aria-label="Filter activities">
+          <button class="filter-btn active" data-filter="Today">Today</button>
+          <button class="filter-btn" data-filter="All">All</button>
+          <button class="filter-btn" data-filter="Academic">Academic</button>
+          <button class="filter-btn" data-filter="Personal">Personal</button>
+        </div>
+        <div id="activityList" class="activity-list"></div>
+      </article>
+    </section>
+
+    <section class="bottom-grid">
+      <article class="panel chart-panel" id="analytics">
+        <div class="panel-heading"><div><p class="eyebrow">CONSISTENCY OVER PERFECTION</p><h2>Your weekly progress</h2></div><span class="chart-chip">Last 7 days</span></div>
+        <p class="panel-description">Activities completed each day.</p>
+        <div class="chart-wrap"><canvas id="weeklyChart"></canvas></div>
+      </article>
+      <article class="panel focus-panel" id="academic">
+        <div class="panel-heading"><div><p class="eyebrow">KEEP YOUR BALANCE</p><h2>Activity breakdown</h2></div></div>
+        <div class="breakdown-row"><span class="break-icon academic-icon">📚</span><div class="break-copy"><b>Academic</b><small id="academicBreakText">0 activities</small><div class="mini-track"><div id="academicBar" class="mini-fill purple-fill"></div></div></div><strong id="academicBreakCount">0</strong></div>
+        <div class="breakdown-row" id="personal"><span class="break-icon personal-icon">🌱</span><div class="break-copy"><b>Personal</b><small id="personalBreakText">0 activities</small><div class="mini-track"><div id="personalBar" class="mini-fill green-fill"></div></div></div><strong id="personalBreakCount">0</strong></div>
+        <div class="focus-note"><span>✦</span><p>Progress isn't about doing everything. It's about doing what matters, consistently.</p></div>
+      </article>
+    </section>
+    <footer>Made for your growth <span>✦</span> StudyMate</footer>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
